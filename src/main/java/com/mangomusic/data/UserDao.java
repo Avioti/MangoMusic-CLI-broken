@@ -27,11 +27,11 @@ public class UserDao {
 
         try {
             Connection connection = dataManager.getConnection();
+            PreparedStatement statement = connection.prepareStatement(query);
 
-            try (PreparedStatement statement = connection.prepareStatement(query)) {
 
                 statement.setString(1, "%" + username + "%");
-                statement.setString(1, "%" + username + "%");
+                statement.setString(2, "%" + username + "%");
 
                 try (ResultSet results = statement.executeQuery()) {
                     while (results.next()) {
@@ -45,7 +45,7 @@ public class UserDao {
                         users.add(new User(userId, user, email, signupDate, subscriptionType, country));
                     }
                 }
-            }
+                statement.close();
 
         } catch (SQLException e) {
             System.err.println("Error searching for users: " + e.getMessage());
