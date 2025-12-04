@@ -109,7 +109,7 @@ public class AlbumDao {
                     while (results.next()) {
                         int albumId = results.getInt("album_id");
                         String artistIdStr = results.getString("artist_id");
-                        int artistId = Integer.parseInt(artistIdStr);
+                        int artistId = results.getInt(artistIdStr);
                         String title = results.getString("title");
                         int releaseYear = results.getInt("release_year");
                         String artistName = results.getString("artist_name");
